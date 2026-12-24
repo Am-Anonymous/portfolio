@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { makeWave } from './MatrixRain';
 
 const STORAGE_KEY = 'click-sound';
 const TAP_DISTANCE = 10; // px a pointer may drift and still count as a click
@@ -29,7 +30,7 @@ function showRipple(x, y) {
   setTimeout(() => ripple.remove(), 400);
 }
 
-/** Shows a ripple and plays a click sound wherever the visitor clicks or taps. */
+/** Shows a ripple, lights up the rain and plays a click sound wherever the visitor clicks or taps. */
 export default function useClickEffects() {
   const [soundOn, setSoundOn] = useState(isSoundOn);
 
@@ -44,6 +45,7 @@ export default function useClickEffects() {
     const handleUp = (e) => {
       if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) < TAP_DISTANCE) {
         showRipple(e.clientX, e.clientY);
+        makeWave(e.clientX, e.clientY);
         if (sound) {
           sound.currentTime = 0;
           sound.play().catch(() => {}); // the browser may block audio

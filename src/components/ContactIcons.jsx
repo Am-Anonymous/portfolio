@@ -11,7 +11,7 @@ export default function ContactIcons({ className }) {
             rel="noopener noreferrer"
             aria-label={label}
             title={label}
-            className="grid h-11 w-11 place-items-center rounded-full border border-green-500/50 bg-black/80 text-lg transition-colors hover:border-green-400 hover:bg-green-400 hover:text-black"
+            className="key h-11 w-11 p-0 text-lg"
           >
             <Icon aria-hidden="true" />
           </a>

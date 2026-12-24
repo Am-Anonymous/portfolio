@@ -4,6 +4,7 @@
   "private": true,
   "homepage": "https://am-anonymous.github.io/portfolio",
   "dependencies": {
+    "@fontsource-variable/martian-mono": "^5.3.1",
     "@tsparticles/react": "^3.0.0",
     "framer-motion": "^10.18.0",
     "gh-pages": "^6.1.1",

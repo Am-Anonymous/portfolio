@@ -1,6 +1,33 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { useInView } from 'framer-motion';
 import { skills } from '../data/profile';
-import Section, { reveal } from './Section';
+import Section from './Section';
+
+/** One group of skills as keyboard keys, typed one after another when they scroll into view. */
+function KeyRow({ group, items }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+
+  return (
+    <div className="grid gap-4 py-6 first:pt-0 md:grid-cols-[10rem_1fr] md:gap-8">
+      <dt className="font-bold md:pt-3">{group}</dt>
+      <dd>
+        <ul ref={ref} className="flex flex-wrap gap-3">
+          {items.map(({ name, icon: Icon }, i) => (
+            <li
+              key={name}
+              className={`key key-skill ${inView ? 'key-typed' : ''}`}
+              style={{ animationDelay: `${i * 110}ms` }}
+            >
+              {Icon && <Icon aria-hidden="true" className="text-xl" />}
+              {name}
+            </li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+  );
+}
 
 export default function Skills() {
   if (skills.length === 0) return null;
@@ -8,23 +35,8 @@ export default function Skills() {
   return (
     <Section id="skills" title="Skills">
       <dl className="divide-y divide-green-500/20">
-        {skills.map(({ group, items }) => (
-          <motion.div
-            key={group}
-            {...reveal}
-            className="grid gap-3 py-5 md:grid-cols-[11rem_1fr] md:gap-8"
-          >
-            <dt className="font-bold md:pt-1">{group}</dt>
-            <dd>
-              <ul className="flex flex-wrap gap-2">
-                {items.map((item) => (
-                  <li key={item} className="tag">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </motion.div>
+        {skills.map((row) => (
+          <KeyRow key={row.group} {...row} />
         ))}
       </dl>
     </Section>

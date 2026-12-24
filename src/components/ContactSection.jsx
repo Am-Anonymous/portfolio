@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { FaCheck, FaRegCopy } from 'react-icons/fa';
 import { contacts } from '../data/profile';
-import Section, { reveal } from './Section';
+import Section from './Section';
 
 function CopyButton({ value, label }) {
   const [copied, setCopied] = useState(false);
@@ -24,7 +23,7 @@ function CopyButton({ value, label }) {
       type="button"
       onClick={handleCopy}
       aria-label={`Copy ${label.toLowerCase()}`}
-      className="btn shrink-0 gap-2 px-3 py-2 text-sm"
+      className="key"
     >
       {copied ? <FaCheck aria-hidden="true" /> : <FaRegCopy aria-hidden="true" />}
       <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
@@ -33,27 +32,38 @@ function CopyButton({ value, label }) {
 }
 
 export default function ContactSection() {
+  const [main, ...others] = contacts;
+
   return (
     <Section id="contact" title="Contact">
-      <ul className="divide-y divide-green-500/20">
-        {contacts.map(({ label, value, href, icon: Icon, copyable }) => (
-          <motion.li key={label} {...reveal} className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
+        <a
+          href={main.href}
+          className="break-all text-[clamp(1.3rem,6.6vw,3rem)] font-extrabold tracking-tight underline decoration-green-500/50 decoration-2 underline-offset-8 transition-colors hover:text-green-200 hover:decoration-green-300"
+        >
+          {main.value}
+        </a>
+        <CopyButton value={main.value} label={main.label} />
+      </div>
+
+      <ul className="mt-12 flex flex-wrap gap-4">
+        {others.map(({ label, value, href, icon: Icon }) => (
+          <li key={label} className="w-full sm:w-auto">
             <a
               href={href}
-              target={href.startsWith('http') ? '_blank' : undefined}
+              target="_blank"
               rel="noopener noreferrer"
-              className="group grid min-w-0 flex-1 gap-1 py-5 md:grid-cols-[11rem_1fr] md:gap-8"
+              className="key w-full justify-start gap-4 px-5 py-3"
             >
-              <span className="flex items-center gap-3 font-bold">
-                <Icon aria-hidden="true" />
-                {label}
-              </span>
-              <span className="break-words text-green-200/80 underline-offset-4 group-hover:text-green-400 group-hover:underline">
-                {value}
+              <Icon aria-hidden="true" className="shrink-0 text-2xl" />
+              <span className="min-w-0">
+                <span className="block">{label}</span>
+                <span className="block break-all text-sm font-normal text-green-100/80">
+                  {value}
+                </span>
               </span>
             </a>
-            {copyable && <CopyButton value={value} label={label} />}
-          </motion.li>
+          </li>
         ))}
       </ul>
     </Section>

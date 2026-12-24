@@ -1,29 +1,29 @@
-/** Spread onto a motion element to fade it in the first time it scrolls into view. */
-export const reveal = {
-  initial: { opacity: 0, y: 16 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '0px 0px -40px 0px' },
-  transition: { duration: 0.4 },
-};
+import { useRef } from 'react';
+import { useInView } from 'framer-motion';
+import useDecode from './useDecode';
 
+/** A page section whose heading is scrambled until it scrolls into view. */
 export default function Section({ id, title, children }) {
+  const headingRef = useRef(null);
+  const inView = useInView(headingRef, { once: true, margin: '0px 0px -10% 0px' });
+  const shownTitle = useDecode(title, { start: inView });
+
   return (
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="page-width scroll-mt-8 py-14 md:scroll-mt-4 md:py-20"
+      className="page-width scroll-mt-8 py-14 md:scroll-mt-4 md:py-24"
     >
       <h2
         id={`${id}-heading`}
-        className="hacker-glow mb-6 flex items-center gap-5 text-2xl font-bold md:mb-8 md:text-3xl"
+        ref={headingRef}
+        className="hacker-glow mb-8 text-3xl font-extrabold tracking-tight md:mb-12 md:text-5xl"
       >
-        <span>
-          <span aria-hidden="true" className="text-green-600 [text-shadow:none]">
-            ~#{' '}
-          </span>
-          {title}
+        <span className="sr-only">{title}</span>
+        <span aria-hidden="true">
+          <span className="text-green-600 [text-shadow:none]">~# </span>
+          {shownTitle}
         </span>
-        <span aria-hidden="true" className="hidden h-px flex-1 bg-green-500/30 sm:block" />
       </h2>
       {children}
     </section>
