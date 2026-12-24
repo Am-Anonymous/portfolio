@@ -12,14 +12,14 @@ function KeyRow({ group, items }) {
     <div className="grid gap-4 py-6 first:pt-0 md:grid-cols-[10rem_1fr] md:gap-8">
       <dt className="font-bold md:pt-3">{group}</dt>
       <dd>
-        <ul ref={ref} className="flex flex-wrap gap-3">
+        <ul ref={ref} className="flex flex-wrap gap-2.5 md:gap-3">
           {items.map(({ name, icon: Icon }, i) => (
             <li
               key={name}
               className={`key key-skill ${inView ? 'key-typed' : ''}`}
               style={{ animationDelay: `${i * 110}ms` }}
             >
-              {Icon && <Icon aria-hidden="true" className="text-xl" />}
+              {Icon && <Icon aria-hidden="true" className="text-lg md:text-xl" />}
               {name}
             </li>
           ))}

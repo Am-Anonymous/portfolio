@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { FaBars, FaTimes, FaVolumeMute, FaVolumeUp } from 'react-icons/fa';
-import { journey, projects, skills } from '../data/profile';
+import { experience, projects, skills } from '../data/profile';
 import useGlitch from './useGlitch';
 
 const links = [
   { label: 'Skills', href: '#skills', show: skills.length > 0 },
   { label: 'Projects', href: '#projects', show: projects.length > 0 },
-  { label: 'Journey', href: '#journey', show: journey.length > 0 },
+  { label: 'Experience', href: '#experience', show: experience.length > 0 },
   { label: 'Contact', href: '#contact', show: true },
 ].filter((link) => link.show);
 

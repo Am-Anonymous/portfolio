@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useReducedMotion } from 'framer-motion';
-import { contacts, intro, journey, projects, skills } from '../data/profile';
+import { contacts, experience, intro, projects, skills } from '../data/profile';
 import { startStorm } from './MatrixRain';
 import { MAX_TRIES, PIN_LENGTH, checkGuess, isValidGuess, newPin } from './pinGame';
 
@@ -98,10 +98,10 @@ const pages = [
     ),
   },
   {
-    name: 'journey',
+    name: 'experience',
     summary: 'How I got here',
-    show: journey.length > 0,
-    print: () => <Table rows={journey.map(({ year, title }) => [year, title])} />,
+    show: experience.length > 0,
+    print: () => <Table rows={experience.map(({ years, title }) => [years, title])} />,
   },
   {
     name: 'contact',
