@@ -1,31 +1,69 @@
-import { motion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
+import Typewriter from 'typewriter-effect';
+import { intro, projects, roles } from '../data/profile';
+import ContactIcons from './ContactIcons';
+import Name from './Name';
+import Terminal from './Terminal';
+
+const longestRole = roles.reduce((a, b) => (b.length > a.length ? b : a), '');
 
 export default function Intro() {
+  const reducedMotion = useReducedMotion();
+
   return (
-    <section className="px-4 py-10 md:px-6 md:py-12">
-      <motion.h2
-        className="text-3xl font-semibold mb-6"
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ 
-          duration: 0.6,
-          type: 'spring',
-          stiffness: 100
-        }}
-        viewport={{ once: true }}
-      >
-        Cybersecurity Enthusiast | Python Developer | Cracker & Modder
-      </motion.h2>
-      <motion.p
-        className="max-w-xl leading-7"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ delay: 0.3 }}
-        viewport={{ once: true }}
-      >
-        I am a passionate cybersecurity learner and Python developer focused on ethical hacking,
-        cracking/modding tools, and securing digital systems.
-      </motion.p>
+    <section className="relative flex min-h-[calc(100svh-4rem)] items-center py-10 md:py-14">
+      <div aria-hidden="true" className="intro-shade" />
+
+      <div className="page-width">
+        <Name />
+
+        <div className="mt-8 grid gap-10 lg:mt-12 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <div className="grid text-[clamp(1rem,5vw,1.125rem)] md:text-3xl lg:text-2xl xl:text-3xl">
+              <span className="sr-only">{roles.join(', ')}</span>
+              {/* Unseen, it holds the space of the longest role, so typing never moves the page. */}
+              <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+                &gt; {longestRole}_
+              </span>
+              <span aria-hidden="true" className="col-start-1 row-start-1">
+                <span className="text-green-600">&gt; </span>
+                {reducedMotion ? (
+                  roles[0]
+                ) : (
+                  <Typewriter
+                    component="span"
+                    options={{
+                      strings: roles,
+                      autoStart: true,
+                      loop: true,
+                      cursor: '_',
+                      delay: 50,
+                      deleteSpeed: 30,
+                    }}
+                  />
+                )}
+              </span>
+            </div>
+
+            <p className="mt-5 max-w-xl leading-8 text-green-100/90 md:mt-7 md:text-lg md:leading-9">{intro}</p>
+
+            <div className="mt-8 flex flex-wrap gap-4 md:mt-10">
+              <a href="#contact" className="key key-primary">
+                Contact me
+              </a>
+              {projects.length > 0 && (
+                <a href="#projects" className="key">
+                  View projects
+                </a>
+              )}
+            </div>
+
+            <ContactIcons className="mt-8 flex gap-3 xl:hidden" />
+          </div>
+
+          <Terminal />
+        </div>
+      </div>
     </section>
   );
 }

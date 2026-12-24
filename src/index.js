@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import '@fontsource-variable/martian-mono/standard.css';
 import './index.css';
 import Portfolio from './Portfolio';
 

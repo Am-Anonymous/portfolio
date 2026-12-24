@@ -5,7 +5,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        mono: ['Courier New', 'Courier', 'monospace'],
+        mono: ['Martian Mono Variable', 'Courier New', 'monospace'],
       },
       colors: {
         'hacker-green': '#33FF33',

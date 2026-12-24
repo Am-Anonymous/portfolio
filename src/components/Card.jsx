@@ -1,31 +1,56 @@
-import Tilt from 'react-parallax-tilt';
-import { motion } from 'framer-motion';
+/*! @license
+ * Adapted from Tilt and Spotlight in motion-primitives (https://github.com/ibelick/motion-primitives).
+ * MIT License, Copyright (c) 2024 ibelick. Full text in THIRD_PARTY_LICENSES.md.
+ */
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 
-export default function Card({ title, children }) {
+const MAX_TILT = 4; // degrees
+const SPRING = { stiffness: 180, damping: 22 };
+
+/** A card that leans towards the mouse and lights up under it. */
+export default function Card({ className = '', children }) {
+  const reducedMotion = useReducedMotion();
+  // Where the mouse is on the card, in percent. The middle leaves the card flat.
+  const x = useMotionValue(50);
+  const y = useMotionValue(50);
+  const smoothX = useSpring(x, SPRING);
+  const smoothY = useSpring(y, SPRING);
+  const rotateX = useTransform(smoothY, [0, 100], [MAX_TILT, -MAX_TILT]);
+  const rotateY = useTransform(smoothX, [0, 100], [-MAX_TILT, MAX_TILT]);
+  const spotlight = useMotionTemplate`radial-gradient(24rem circle at ${smoothX}% ${smoothY}%, rgba(0, 255, 65, 0.2), transparent)`;
+
+  const handleMove = (e) => {
+    if (reducedMotion || e.pointerType !== 'mouse') return;
+    const box = e.currentTarget.getBoundingClientRect();
+    x.set(((e.clientX - box.left) / box.width) * 100);
+    y.set(((e.clientY - box.top) / box.height) * 100);
+  };
+
+  const handleLeave = () => {
+    x.set(50);
+    y.set(50);
+  };
+
   return (
-    <Tilt
-      glareEnable={true}
-      glareMaxOpacity={0.1}
-      glareColor="#ffffff"
-      glarePosition="all"
-      glareBorderRadius="1rem"
-      tiltMaxAngleX={15}
-      tiltMaxAngleY={15}
-      scale={1.03}
-      transitionSpeed={1500}
-      perspective={1000}
-      className="w-full h-full"
+    <motion.article
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      style={{ rotateX, rotateY, transformPerspective: 1000 }}
+      className={`group relative overflow-hidden rounded-lg border border-green-500/40 bg-black/80 transition-colors hover:border-green-400 ${className}`}
     >
       <motion.div
-        className="rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-md hover:shadow-xl hover:scale-[1.02] bg-white dark:bg-gray-800 transition-all"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        {title && <h3 className="text-xl font-semibold mb-4">{title}</h3>}
-        {children}
-      </motion.div>
-    </Tilt>
+        aria-hidden="true"
+        style={{ background: spotlight }}
+        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
+      {children}
+    </motion.article>
   );
 }

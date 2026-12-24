@@ -1,25 +1,23 @@
 import { useEffect, useState } from 'react';
 
 export default function ScrollProgress() {
-  const [width, setWidth] = useState(0);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const updateProgress = () => {
-      const scroll = window.scrollY;
-      const height = document.body.scrollHeight - window.innerHeight;
-      const progress = (scroll / height) * 100;
-      setWidth(progress);
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) : 0);
     };
 
-    window.addEventListener('scroll', updateProgress);
+    window.addEventListener('scroll', updateProgress, { passive: true });
     return () => window.removeEventListener('scroll', updateProgress);
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 w-full h-1 z-50">
+    <div aria-hidden="true" className="fixed left-0 top-0 z-50 h-0.5 w-full">
       <div
-        className="h-full bg-blue-500 transition-all duration-200"
-        style={{ width: `${width}%` }}
+        className="h-full origin-left bg-green-400"
+        style={{ transform: `scaleX(${progress})` }}
       />
     </div>
   );
