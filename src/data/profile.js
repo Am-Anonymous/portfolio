@@ -29,11 +29,10 @@ export const roles = [
   'Python Developer',
   'Full-Stack Developer',
   'Creative Coder',
-  'Cracker & Modder',
 ];
 
 export const intro =
-  'I am a passionate cybersecurity learner and Python developer focused on ethical hacking, cracking/modding tools, and securing digital systems.';
+  'I am a passionate cybersecurity learner and Python developer focused on ethical hacking and securing digital systems.';
 
 // An icon is optional.
 export const skills = [
