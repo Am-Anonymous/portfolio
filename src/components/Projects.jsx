@@ -1,17 +1,20 @@
 import { projects } from '../data/profile';
 import Card from './Card';
 import Section from './Section';
+import Steps from './Steps';
+
+// One or two projects get a full row each, with the picture beside the text.
+const wide = projects.length <= 2;
 
 export default function Projects() {
   if (projects.length === 0) return null;
-  const single = projects.length === 1;
 
   return (
     <Section id="projects" title="Projects">
-      <ul className={`grid gap-8 ${single ? '' : 'md:grid-cols-2'}`}>
-        {projects.map(({ title, year, description, image, stack = [], links = [] }) => (
+      <ul className={`grid gap-8 ${wide ? '' : 'md:grid-cols-2'}`}>
+        {projects.map(({ title, year, description, image, steps, stack = [], links = [] }) => (
           <li key={title}>
-            <Card className={`flex h-full flex-col ${single ? 'lg:flex-row' : ''}`}>
+            <Card className={`flex h-full flex-col ${wide ? 'lg:flex-row' : ''}`}>
               {image && (
                 <img
                   src={`${process.env.PUBLIC_URL}/${image}`}
@@ -19,8 +22,16 @@ export default function Projects() {
                   width="1200"
                   height="750"
                   loading="lazy"
-                  className={`h-auto w-full border-b border-green-500/40 ${
-                    single ? 'lg:w-3/5 lg:border-b-0 lg:border-r' : ''
+                  className={`h-auto w-full border-b border-green-500/40 object-cover object-left-top ${
+                    wide ? 'lg:w-3/5 lg:border-b-0 lg:border-r' : ''
+                  }`}
+                />
+              )}
+              {!image && steps && (
+                <Steps
+                  steps={steps}
+                  className={`border-b border-green-500/40 ${
+                    wide ? 'lg:aspect-[8/5] lg:w-3/5 lg:border-b-0 lg:border-r' : ''
                   }`}
                 />
               )}

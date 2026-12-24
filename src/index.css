@@ -94,7 +94,7 @@ body {
   }
 
   .key-skill {
-    @apply cursor-pointer px-3.5 py-3;
+    @apply cursor-pointer gap-2 px-3 py-2.5 text-sm md:gap-3 md:px-3.5 md:py-3 md:text-base;
   }
 }
 
@@ -152,6 +152,19 @@ body {
   }
 }
 
+/* The candles behind a trading project's steps rise one after another. */
+.candle {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: candle 420ms ease-out backwards;
+}
+
+@keyframes candle {
+  from {
+    transform: scaleY(0);
+  }
+}
+
 /* The terminal: a dark screen with faint scan lines. */
 .terminal {
   position: relative;
@@ -182,7 +195,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .name-letter,
-  .key-typed {
+  .key-typed,
+  .candle {
     animation: none;
   }
 }
