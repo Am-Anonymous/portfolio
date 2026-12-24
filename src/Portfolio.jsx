@@ -1,60 +1,48 @@
-import { useState, useEffect } from 'react';
-import FloatingContact from './components/FloatingContact';
+import { MotionConfig } from 'framer-motion';
+import ContactIcons from './components/ContactIcons';
+import ContactSection from './components/ContactSection';
 import Header from './components/Header';
 import Intro from './components/Intro';
-import ContactSection from './components/ContactSection';
-import handleRippleClick from './components/rippleEffect';
-import { FaArrowUp } from 'react-icons/fa';
-import Timeline from './components/Timeline';
-import ScrollProgress from './components/ScrollProgress';
 import MatrixRain from './components/MatrixRain';
+import Projects from './components/Projects';
+import ScrollProgress from './components/ScrollProgress';
+import Skills from './components/Skills';
+import Timeline from './components/Timeline';
+import useClickEffects from './components/useClickEffects';
+import { name } from './data/profile';
 
 export default function Portfolio() {
-  const [darkMode, setDarkMode] = useState(() => {
-    const hour = new Date().getHours();
-    return hour < 6 || hour >= 18;
-  });
-  const [showTopButton, setShowTopButton] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', darkMode);
-  }, [darkMode]);
-
-  useEffect(() => {
-    const handleScroll = () => setShowTopButton(window.scrollY > 200);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const [soundOn, toggleSound] = useClickEffects();
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <MatrixRain />
       <ScrollProgress />
-      <div
-        className="relative z-10 min-h-screen pb-20"
-        onClick={handleRippleClick}
-      >
-        <Header darkMode={darkMode} setDarkMode={setDarkMode} />
+      <Header soundOn={soundOn} onToggleSound={toggleSound} />
+
+      <main className="relative z-10">
         <Intro />
-        <Timeline />
-        <ContactSection />
-        <FloatingContact />
+        <div className="content-shade">
+          <Skills />
+          <Projects />
+          <Timeline />
+          <ContactSection />
+        </div>
+      </main>
 
-        {showTopButton && (
-          <button
-            onClick={scrollToTop}
-            className="fixed bottom-20 right-6 p-3 bg-green-600 text-black rounded-sm shadow-lg hover:bg-green-500 transition-all z-50 font-mono"
-            aria-label="Back to top"
-          >
-            <FaArrowUp />
-          </button>
-        )}
+      {/* Only where the page margin is wide enough that the icons cover nothing */}
+      <ContactIcons className="fixed left-6 top-1/2 z-20 hidden -translate-y-1/2 flex-col gap-3 xl:flex" />
 
-        <footer className="fixed bottom-0 w-full bg-black text-green-400 text-center p-4 text-sm shadow-md z-10 border-t border-green-500 font-mono">
-          © {new Date().getFullYear()} Mohsin Ali Balsania — All rights reserved
-        </footer>
-      </div>
-    </>
+      <footer className="relative z-10 border-t border-green-500/30 bg-black/80 text-sm text-green-500">
+        <div className="page-width flex flex-col gap-3 py-8 sm:flex-row sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {name.join(' ')} — All rights reserved
+          </p>
+          <a href="#top" className="hover:text-green-400">
+            Back to top ↑
+          </a>
+        </div>
+      </footer>
+    </MotionConfig>
   );
 }

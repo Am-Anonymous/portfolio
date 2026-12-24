@@ -1,155 +1,111 @@
-import Typewriter from 'typewriter-effect';
-import { motion } from 'framer-motion';
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
+import { FaBars, FaTimes, FaVolumeMute, FaVolumeUp } from 'react-icons/fa';
+import { journey, projects, skills } from '../data/profile';
+import useGlitch from './useGlitch';
 
-export default function Header() {
-  const [currentTime, setCurrentTime] = useState(new Date());
-  const [isGlitching, setIsGlitching] = useState(false);
-  const canvasRef = useRef(null);
+const links = [
+  { label: 'Skills', href: '#skills', show: skills.length > 0 },
+  { label: 'Projects', href: '#projects', show: projects.length > 0 },
+  { label: 'Journey', href: '#journey', show: journey.length > 0 },
+  { label: 'Contact', href: '#contact', show: true },
+].filter((link) => link.show);
 
-  // Clock update effect
+function Clock() {
+  const [now, setNow] = useState(() => new Date());
+  const glitching = useGlitch();
+
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date());
-      if (Math.random() > 0.95) {
-        setIsGlitching(true);
-        setTimeout(() => setIsGlitching(false), 200);
-      }
-    }, 1000);
+    const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
-  // Matrix rain effect
+  return (
+    <time
+      className={`hacker-glow rounded border border-green-600 bg-black px-2.5 py-1 text-sm ${
+        glitching ? 'glitch-border' : ''
+      }`}
+    >
+      {now.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hourCycle: 'h23',
+      })}
+    </time>
+  );
+}
+
+function SoundToggle({ soundOn, onToggle }) {
+  const label = soundOn ? 'Turn click sound off' : 'Turn click sound on';
+  return (
+    <button type="button" onClick={onToggle} aria-label={label} title={label} className="icon-btn">
+      {soundOn ? <FaVolumeUp aria-hidden="true" /> : <FaVolumeMute aria-hidden="true" />}
+    </button>
+  );
+}
+
+export default function Header({ soundOn, onToggleSound }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
-    if (!canvasRef.current) return;
-
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    const matrixChars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
-    
-    const initMatrix = () => {
-      const pixelRatio = window.devicePixelRatio || 1;
-      canvas.width = canvas.offsetWidth * pixelRatio;
-      canvas.height = canvas.offsetHeight * pixelRatio;
-      ctx.scale(pixelRatio, pixelRatio);
-
-      const fontSize = 14; // Slightly larger for header
-      const cols = Math.floor(canvas.width / fontSize);
-      const drops = Array(cols).fill(0);
-
-      const draw = () => {
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        ctx.fillStyle = '#00ff41';
-        ctx.font = `${fontSize}px monospace`;
-        
-        for (let i = 0; i < drops.length; i++) {
-          const text = matrixChars.charAt(Math.floor(Math.random() * matrixChars.length));
-          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-          
-          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-            drops[i] = 0;
-          }
-          drops[i]++;
-        }
-      };
-
-      return draw;
-    };
-
-    const draw = initMatrix();
-    const interval = setInterval(draw, 70);
-
-    const handleResize = () => {
-      clearInterval(interval);
-      initMatrix();
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
-  const formatTime = (date) => {
-    return date.toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    });
-  };
+    if (!menuOpen) return undefined;
+    const handleKey = (e) => e.key === 'Escape' && setMenuOpen(false);
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [menuOpen]);
 
   return (
-    <header className="p-6 flex flex-col md:flex-row justify-between items-center gap-4 border-b border-green-500/30 relative overflow-hidden">
-      {/* Matrix Rain Canvas */}
-      <canvas
-        ref={canvasRef}
-        className="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none -z-10"
-      />
-
-      {/* Header Content */}
-      <div className="relative z-10">
-        <h1 className={`text-3xl font-bold hacker-glow ${isGlitching ? 'glitch-effect' : ''}`}>
-          <Typewriter
-            options={{
-              strings: ['Mohsin Ali Balsania', 'Full-Stack Developer', 'Cyber Security Enthusiast', 'Creative Coder'],
-              autoStart: true,
-              loop: true,
-              cursor: '_',
-              delay: 50,
-              deleteSpeed: 30,
-            }}
-          />
-        </h1>
-        <p className="text-green-500/80 text-sm mt-1 font-mono">
+    <header className="sticky top-0 z-40 border-b border-green-500/30 bg-black/90 backdrop-blur">
+      <div className="page-width flex h-16 items-center justify-between gap-4">
+        <a href="#top" className="text-sm text-green-500 hover:text-green-400" title="Back to top">
           root@portfolio:~$ <span className="animate-pulse">▋</span>
-        </p>
+        </a>
+
+        <div className="-mr-2.5 flex items-center gap-2 md:gap-6">
+          <nav aria-label="Main" className="hidden md:block">
+            <ul className="flex gap-6 text-sm">
+              {links.map(({ label, href }) => (
+                <li key={href}>
+                  <a href={href} className="hover:text-green-200">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="hidden sm:block">
+            <Clock />
+          </div>
+          <SoundToggle soundOn={soundOn} onToggle={onToggleSound} />
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label="Menu"
+            className="icon-btn md:hidden"
+          >
+            {menuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+          </button>
+        </div>
       </div>
 
-      {/* Digital Clock */}
-      <div className="flex items-center gap-4 z-10">
-        <motion.div 
-          className="relative"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className={`
-            bg-black 
-            border-2 border-green-600 
-            px-3 py-2 
-            rounded-md
-            shadow-lg
-            text-green-400 
-            font-mono 
-            text-xl
-            hacker-glow
-            relative
-            z-10
-            ${isGlitching ? 'glitch-border' : ''}
-          `}>
-            {formatTime(currentTime)}
-            {/* Glowing corners */}
-            <div className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-green-500 rounded-tl"></div>
-            <div className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-green-500 rounded-tr"></div>
-            <div className="absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-green-500 rounded-bl"></div>
-            <div className="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-green-500 rounded-br"></div>
-          </div>
-          {/* Glow effect background */}
-          <div className="
-            absolute 
-            inset-0 
-            bg-green-600 
-            blur-md 
-            opacity-20 
-            rounded-md
-            -z-10
-          "></div>
-        </motion.div>
-      </div>
+      {menuOpen && (
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-green-500/30 bg-black md:hidden">
+          <ul className="page-width py-2">
+            {links.map(({ label, href }) => (
+              <li key={href}>
+                <a href={href} onClick={() => setMenuOpen(false)} className="block py-3">
+                  <span aria-hidden="true" className="text-green-600">
+                    ~#{' '}
+                  </span>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }
