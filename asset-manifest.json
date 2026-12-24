@@ -1,17 +1,17 @@
 {
   "files": {
     "main.css": "/portfolio/static/css/main.19077f59.css",
-    "main.js": "/portfolio/static/js/main.d30f61ac.js",
+    "main.js": "/portfolio/static/js/main.2e8b1306.js",
     "static/media/martian-mono-latin-standard-normal.woff2": "/portfolio/static/media/martian-mono-latin-standard-normal.1af3a1fa2d752398ac4d.woff2",
     "static/media/martian-mono-latin-ext-standard-normal.woff2": "/portfolio/static/media/martian-mono-latin-ext-standard-normal.b96ddfd1db4b5db786c6.woff2",
     "static/media/martian-mono-cyrillic-standard-normal.woff2": "/portfolio/static/media/martian-mono-cyrillic-standard-normal.ff3d41254e63dbefdabe.woff2",
     "static/media/martian-mono-cyrillic-ext-standard-normal.woff2": "/portfolio/static/media/martian-mono-cyrillic-ext-standard-normal.149c7917b9753ae094c7.woff2",
     "index.html": "/portfolio/index.html",
     "main.19077f59.css.map": "/portfolio/static/css/main.19077f59.css.map",
-    "main.d30f61ac.js.map": "/portfolio/static/js/main.d30f61ac.js.map"
+    "main.2e8b1306.js.map": "/portfolio/static/js/main.2e8b1306.js.map"
   },
   "entrypoints": [
     "static/css/main.19077f59.css",
-    "static/js/main.d30f61ac.js"
+    "static/js/main.2e8b1306.js"
   ]
 }
