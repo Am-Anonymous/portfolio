@@ -1,3 +1,13 @@
+/*! @license
+ * Adapted from TextScramble in motion-primitives (https://github.com/ibelick/motion-primitives).
+ * MIT License, Copyright (c) 2024 ibelick. Full text in THIRD_PARTY_LICENSES.md.
+ */
+
+/*! @license
+ * Adapted from Tilt and Spotlight in motion-primitives (https://github.com/ibelick/motion-primitives).
+ * MIT License, Copyright (c) 2024 ibelick. Full text in THIRD_PARTY_LICENSES.md.
+ */
+
 /**
  * @license React
  * react-dom.production.min.js
