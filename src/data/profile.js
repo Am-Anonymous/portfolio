@@ -1,38 +1,5 @@
-// Everything the site says lives in this file.
-// A section whose list is empty is left off the page and out of the menu.
-
-import {
-  FaAward,
-  FaBalanceScale,
-  FaBoxes,
-  FaCalculator,
-  FaChartBar,
-  FaChartLine,
-  FaCode,
-  FaCss3Alt,
-  FaFileExcel,
-  FaFileInvoiceDollar,
-  FaGlobeAsia,
-  FaGraduationCap,
-  FaHandshake,
-  FaHistory,
-  FaHtml5,
-  FaInstagram,
-  FaJs,
-  FaKeyboard,
-  FaNetworkWired,
-  FaPercentage,
-  FaPython,
-  FaReact,
-  FaRobot,
-  FaShieldAlt,
-  FaStore,
-  FaTelegram,
-  FaTools,
-  FaUserSecret,
-} from 'react-icons/fa';
-import { MdEmail } from 'react-icons/md';
-import { SiFortinet, SiNumpy, SiPandas, SiScikitlearn, SiTailwindcss } from 'react-icons/si';
+// Everything the site says about Mohsin lives in this file.
+// The name in the intro is drawn from the letter shapes in src/flight/letters, not from the text below.
 
 export const name = ['Mohsin Ali', 'Balsania'];
 
@@ -47,68 +14,46 @@ export const roles = [
 export const intro =
   'I manage commodity futures hedges and build trading systems in Python, from backtests to bots that place their own orders. I am also into cybersecurity and web development.';
 
-// An icon is optional.
+// The first two groups are set large, the others small.
 export const skills = [
   {
     group: 'Trading',
     items: [
-      { name: 'Commodity hedging', icon: FaBalanceScale },
-      { name: 'Backtesting', icon: FaHistory },
-      { name: 'Futures trading', icon: FaChartLine },
-      { name: 'Risk management', icon: FaShieldAlt },
-      { name: 'Technical analysis', icon: FaChartBar },
-      { name: 'Quantitative analysis', icon: FaCalculator },
-      { name: 'Hedge ratio & basis', icon: FaPercentage },
-      { name: 'MTM & P&L reporting', icon: FaFileInvoiceDollar },
-      { name: 'Broker coordination', icon: FaHandshake },
-      { name: 'SGX SICOM TSR20', icon: FaGlobeAsia },
+      'Commodity hedging',
+      'Backtesting',
+      'Futures trading',
+      'Risk management',
+      'Technical analysis',
+      'Quantitative analysis',
+      'Hedge ratio & basis',
+      'MTM & P&L reporting',
+      'Broker coordination',
+      'SGX SICOM TSR20',
     ],
   },
   {
     group: 'Code & data',
-    items: [
-      { name: 'Python', icon: FaPython },
-      { name: 'pandas', icon: SiPandas },
-      { name: 'NumPy', icon: SiNumpy },
-      { name: 'scikit-learn', icon: SiScikitlearn },
-      { name: 'MetaTrader 5 API', icon: FaRobot },
-      { name: 'MQL5', icon: FaCode },
-      { name: 'Excel', icon: FaFileExcel },
-    ],
+    items: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'MetaTrader 5 API', 'MQL5', 'Excel'],
   },
   {
     group: 'Web',
-    items: [
-      { name: 'JavaScript', icon: FaJs },
-      { name: 'React', icon: FaReact },
-      { name: 'Tailwind CSS', icon: SiTailwindcss },
-      { name: 'HTML', icon: FaHtml5 },
-      { name: 'CSS', icon: FaCss3Alt },
-    ],
+    items: ['JavaScript', 'React', 'Tailwind CSS', 'HTML', 'CSS'],
   },
   {
     group: 'Security',
-    items: [
-      { name: 'Ethical hacking', icon: FaUserSecret },
-      { name: 'Hardware & networking', icon: FaNetworkWired },
-      { name: 'Sophos firewalls', icon: FaShieldAlt },
-    ],
+    items: ['Ethical hacking', 'Hardware & networking', 'Sophos firewalls'],
   },
   {
     group: 'Certificates',
-    items: [
-      { name: 'Python (2022)', icon: FaAward },
-      { name: 'Fortinet NSE 1 (2022)', icon: SiFortinet },
-    ],
+    items: ['Python (2022)', 'Fortinet NSE 1 (2022)'],
   },
   {
     group: 'Languages',
-    items: [{ name: 'English' }, { name: 'Hindi' }, { name: 'Gujarati' }],
+    items: ['English', 'Hindi', 'Gujarati'],
   },
 ];
 
-// An image is optional. It is a 1200x750 picture inside the public folder.
-// A trading project without one can list its steps instead, shown over a price chart.
+// Two projects, each with a scene of its own: the first shows its steps as a machine of light, the second plays the opening film.
 export const projects = [
   {
     title: 'Meta AI Trading Bot',
@@ -128,10 +73,9 @@ export const projects = [
     title: 'Portfolio Website',
     year: '2024',
     description:
-      'The site you are on. I built the first version with plain HTML, CSS and JavaScript. Today it is a React app with Matrix rain drawn on a canvas, a working terminal and a small PIN game, hosted on GitHub Pages.',
-    image: 'projects/portfolio.webp',
-    stack: ['React', 'Tailwind CSS', 'Framer Motion'],
-    links: [{ label: 'Source code', href: 'https://github.com/Am-Anonymous/portfolio' }],
+      'The site you are on. I built the first version with plain HTML, CSS and JavaScript. Today it is a React app, and its light is drawn live in WebGL.',
+    stack: ['React', 'WebGL', 'CSS'],
+    link: { label: 'Source code', href: 'https://github.com/Am-Anonymous/portfolio' },
   },
 ];
 
@@ -141,7 +85,6 @@ export const experience = [
     years: '2026–now',
     title: 'Associate Manager, Hedging Team',
     place: 'Bookkeeping 360 LLP, Mumbai',
-    icon: FaBalanceScale,
     summary:
       'Execute and manage hedges in commodity futures and plan contract rollovers. Monitor margin, basis and volatility, and prepare position, mark-to-market and performance reports.',
   },
@@ -149,13 +92,11 @@ export const experience = [
     years: '2022–2026',
     title: 'B.Sc. Information Technology',
     place: 'Shree Shankar Narayan Education Trust’s College of Arts & Commerce, Thane',
-    icon: FaGraduationCap,
   },
   {
     years: '2021–2025',
     title: 'Quantitative Researcher & Algo Developer',
     place: 'Self-employed',
-    icon: FaChartLine,
     summary:
       'Developed trading strategies for equities, futures, options, forex and commodities. Built the tools to run them in Python and MQL5, with backtests on historical data, dynamic risk controls and performance dashboards.',
   },
@@ -163,7 +104,6 @@ export const experience = [
     years: '2022–2024',
     title: 'Store Manager',
     place: 'Firangi Burgers',
-    icon: FaStore,
     summary:
       'Managed daily store operations: cash counter, customer transactions, reconciliation, inventory and service.',
   },
@@ -171,7 +111,6 @@ export const experience = [
     years: '2022',
     title: 'Python and Network Security Certificates',
     place: 'RST Forum and Fortinet',
-    icon: FaAward,
     summary:
       'Completed Python training at RST Forum and earned the NSE 1 Network Security Associate certificate from Fortinet.',
   },
@@ -179,7 +118,6 @@ export const experience = [
     years: '2021–2022',
     title: 'Junior Engineer',
     place: 'Neptune Information Solutions',
-    icon: FaTools,
     summary:
       'Diagnosed desktop and laptop problems, installed and configured systems, built workstations, and supported servers and Sophos firewalls.',
   },
@@ -187,7 +125,6 @@ export const experience = [
     years: '2020–2021',
     title: 'Stock Management Executive',
     place: 'Blinkit',
-    icon: FaBoxes,
     summary:
       'Tracked incoming and outgoing inventory, kept stock records in Excel and supported accurate order fulfilment.',
   },
@@ -195,7 +132,6 @@ export const experience = [
     years: '2019',
     title: 'Data Entry Executive',
     place: 'Bilkish Associates',
-    icon: FaKeyboard,
     summary:
       'Updated customer loan records and payment schedules in Excel, tracked due dates and supported follow-ups.',
   },
@@ -207,18 +143,15 @@ export const contacts = [
     label: 'Email',
     value: 'balsania663@gmail.com',
     href: 'mailto:balsania663@gmail.com',
-    icon: MdEmail,
   },
   {
     label: 'Instagram',
     value: 'instagram.com/am._.anonymous__',
     href: 'https://www.instagram.com/am._.anonymous__',
-    icon: FaInstagram,
   },
   {
     label: 'Telegram',
     value: 't.me/NOOBDAHacKeRS',
     href: 'https://t.me/NOOBDAHacKeRS',
-    icon: FaTelegram,
   },
 ];
