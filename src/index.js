@@ -1,12 +1,11 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import '@fontsource-variable/martian-mono/standard.css';
 import './index.css';
-import Portfolio from './Portfolio';
+import App from './App';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <Portfolio />
-  </React.StrictMode>
+    <App />
+  </React.StrictMode>,
 );
