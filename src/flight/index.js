@@ -1,6 +1,6 @@
 import { createLight, lens, project, unproject } from './engine';
 import { F, PLANETS } from './forms';
-import { layout, sampleName, DIST, FOV, VIEW } from './name';
+import { ALI, layout, sampleName, DIST, FOV, VIEW } from './name';
 import { introState, LONG } from './intro';
 import { createSound } from './sound';
 import filmUrl from '../media/film.mp4';
@@ -842,7 +842,7 @@ export function startFlight() {
       d = name.door;
     door.style.fontSize = d.em * u + 'px';
     const r = name.rows[1],
-      hx = tall ? W / 2 - (name.W / 2) * u : W / 2 + (r.x + 1.61 * r.em + 0.34 * r.em) * u,
+      hx = tall ? W / 2 - (name.W / 2) * u : W / 2 + (r.x + (ALI + 0.3) * r.em) * u,
       hy = tall ? H / 2 - (name.bottom - 0.85) * u : H / 2 - (r.y + 0.375 * r.em) * u;
     hint.style.left = hx + 'px';
     hint.style.top = hy + 'px';
@@ -1122,6 +1122,8 @@ export function startFlight() {
     else if (place in stops && place !== 'start') {
       toOpen(0);
       goTo(place);
+      // The fonts change the height of what is above it.
+      document.fonts.ready.then(() => goTo(place));
     } else setTimeout(gate, 700);
   } else {
     size();

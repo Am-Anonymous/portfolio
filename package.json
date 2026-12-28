@@ -4,6 +4,7 @@
   "private": true,
   "homepage": "https://am-anonymous.github.io/portfolio",
   "dependencies": {
+    "@fontsource-variable/grenze-gotisch": "^6.0.1",
     "@fontsource-variable/red-hat-mono": "^5.3.1",
     "@fontsource-variable/unbounded": "^5.3.1",
     "gh-pages": "^6.1.1",
