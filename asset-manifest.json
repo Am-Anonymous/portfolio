@@ -1,17 +1,17 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.1909eedd.css",
-    "main.js": "/portfolio/static/js/main.259be5a0.js",
-    "static/media/martian-mono-latin-standard-normal.woff2": "/portfolio/static/media/martian-mono-latin-standard-normal.1af3a1fa2d752398ac4d.woff2",
-    "static/media/martian-mono-latin-ext-standard-normal.woff2": "/portfolio/static/media/martian-mono-latin-ext-standard-normal.b96ddfd1db4b5db786c6.woff2",
-    "static/media/martian-mono-cyrillic-standard-normal.woff2": "/portfolio/static/media/martian-mono-cyrillic-standard-normal.ff3d41254e63dbefdabe.woff2",
-    "static/media/martian-mono-cyrillic-ext-standard-normal.woff2": "/portfolio/static/media/martian-mono-cyrillic-ext-standard-normal.149c7917b9753ae094c7.woff2",
+    "main.css": "/portfolio/static/css/main.32d624d6.css",
+    "main.js": "/portfolio/static/js/main.87c75d60.js",
+    "static/media/film.mp4": "/portfolio/static/media/film.babaa8abcb528d56b38a.mp4",
+    "static/media/film.jpg": "/portfolio/static/media/film.bad8a31636a0f830291a.jpg",
+    "static/media/unbounded-latin-wght-normal.woff2": "/portfolio/static/media/unbounded-latin-wght-normal.bb1416a832a39cfce947.woff2",
+    "static/media/red-hat-mono-latin-wght-normal.woff2": "/portfolio/static/media/red-hat-mono-latin-wght-normal.c9ddd0289ed75c821ec7.woff2",
     "index.html": "/portfolio/index.html",
-    "main.1909eedd.css.map": "/portfolio/static/css/main.1909eedd.css.map",
-    "main.259be5a0.js.map": "/portfolio/static/js/main.259be5a0.js.map"
+    "main.32d624d6.css.map": "/portfolio/static/css/main.32d624d6.css.map",
+    "main.87c75d60.js.map": "/portfolio/static/js/main.87c75d60.js.map"
   },
   "entrypoints": [
-    "static/css/main.1909eedd.css",
-    "static/js/main.259be5a0.js"
+    "static/css/main.32d624d6.css",
+    "static/js/main.87c75d60.js"
   ]
 }
