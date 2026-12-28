@@ -13,7 +13,17 @@
   font-weight: 300 700;
   font-display: block;
 }
+/* Drawn small for its size: enlarged until its capitals are as tall as Unbounded's. */
+@font-face {
+  font-family: 'Grenze Gotisch';
+  src: url('~@fontsource-variable/grenze-gotisch/files/grenze-gotisch-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+  size-adjust: 117%;
+}
 :root {
+  --display: 'Grenze Gotisch', 'Unbounded', serif;
   --g: #1fe86e;
   --w: #eafff1;
   --s: #9dc7ab;
@@ -75,8 +85,19 @@ a {
 }
 h1,
 h2,
+h3,
+#hint,
+.years,
+.mail,
+.mark,
+.fly,
+.steps b {
+  font-family: var(--display);
+}
+h1,
+h2,
 h3 {
-  font-weight: 800;
+  font-weight: 900;
   text-wrap: balance;
 }
 .sr {
@@ -167,10 +188,11 @@ header {
   color: #000;
 }
 .mark {
-  font-weight: 700;
-  font-size: 15px;
+  font-weight: 800;
+  font-size: 20px;
   margin-right: auto;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 nav {
   display: flex;
@@ -271,10 +293,10 @@ html:not(.flat) h1 {
 }
 #hint {
   position: absolute;
-  font-weight: 300;
-  font-size: clamp(22px, 2.7vw, 46px);
+  font-weight: 400;
+  font-size: clamp(24px, 3.1vw, 54px);
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   transform: translateY(-50%);
   text-wrap: balance;
   transition: font-weight 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
@@ -339,10 +361,10 @@ html:not(.flat) h1 {
   position: absolute;
   left: 0;
   top: 0;
-  font-weight: 800;
+  font-weight: 900;
   font-size: clamp(17px, 2.6vw, 44px);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   white-space: nowrap;
   opacity: 0;
   will-change: transform;
@@ -384,8 +406,8 @@ html:not(.flat) h1 {
   align-content: space-between;
 }
 .p-skills h3 {
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  line-height: 1.02;
+  letter-spacing: -0.005em;
   width: fit-content;
 }
 .p-skills ul {
@@ -419,12 +441,12 @@ html:not(.flat) h1 {
   gap: calc(var(--h) * 0.03);
 }
 .big h3 {
-  margin-left: -0.045em;
+  margin-left: -0.01em;
 }
 .big ul {
   gap: 0.42em 1.15em;
   font-size: min(1.62vw, var(--h) * 0.0285);
-  margin-top: 0.9em;
+  margin-top: 1.1em;
 }
 .big .g:first-child h3 {
   font-size: min(10.4vw, var(--h) * 0.185);
@@ -445,8 +467,8 @@ html:not(.flat) h1 {
 }
 
 .huge {
-  letter-spacing: -0.045em;
-  line-height: 0.92;
+  letter-spacing: -0.005em;
+  line-height: 1.02;
 }
 .huge span {
   display: block;
@@ -466,7 +488,7 @@ html:not(.flat) h1 {
   left: var(--pad);
   top: calc(var(--h) * 0.125);
   font-size: min(8.3vw, var(--h) * 0.15);
-  margin-left: -0.05em;
+  margin-left: -0.01em;
 }
 .p-bot .note {
   position: absolute;
@@ -487,9 +509,9 @@ html:not(.flat) h1 {
 }
 .steps b {
   display: block;
-  font-size: clamp(18px, 1.75vw, 30px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: clamp(21px, 2.05vw, 35px);
+  font-weight: 700;
+  letter-spacing: 0;
   transition:
     font-weight 0.35s,
     color 0.2s;
@@ -518,7 +540,7 @@ html:not(.flat) h1 {
   left: var(--pad);
   bottom: calc(var(--h) * 0.055);
   font-size: min(10.6vw, var(--h) * 0.19);
-  margin-left: -0.05em;
+  margin-left: -0.01em;
 }
 .p-site .note {
   position: absolute;
@@ -552,19 +574,19 @@ html:not(.flat) h1 {
   right: auto;
 }
 .years {
-  font-weight: 200;
+  font-weight: 300;
   font-size: min(5.9vw, var(--h) * 0.115);
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: 0;
   white-space: nowrap;
-  margin-left: -0.03em;
+  margin-left: -0.01em;
 }
 .p-exp h3 {
-  font-size: min(2.35vw, var(--h) * 0.044);
+  font-size: min(2.7vw, var(--h) * 0.05);
   line-height: 1.16;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
   margin-top: 1em;
-  font-weight: 700;
+  font-weight: 800;
 }
 .place {
   font: 500 16px/1.5 var(--mono);
@@ -610,14 +632,14 @@ html:not(.flat) h1 {
   top: calc(var(--h) * 0.5);
   transform: translateY(-58%);
   font-weight: 900;
-  font-size: min(11.05vw, var(--h) * 0.27);
-  line-height: 0.94;
-  letter-spacing: -0.045em;
+  font-size: min(13.6vw, var(--h) * 0.31);
+  line-height: 1.04;
+  letter-spacing: -0.005em;
 }
 .mail span {
   display: block;
   width: fit-content;
-  margin-left: -0.03em;
+  margin-left: -0.01em;
   transition: font-weight 0.5s cubic-bezier(0.2, 1.3, 0.4, 1);
 }
 .mail:hover span {
@@ -690,11 +712,11 @@ html:not(.flat) h1 {
 }
 .tall header {
   padding: max(14px, env(safe-area-inset-top)) var(--pad) 0;
-  gap: 18px;
+  gap: min(18px, 4vw);
   align-items: center;
 }
 .tall .mark {
-  font-size: 14px;
+  font-size: min(19px, 4.7vw);
   padding: 12px 0;
 }
 .tall .mbtn {
@@ -705,6 +727,7 @@ html:not(.flat) h1 {
 .tall .snd {
   padding: 12px 0;
   min-width: 0;
+  white-space: nowrap;
   font-size: 14px;
 }
 .tall nav {
@@ -729,14 +752,15 @@ html:not(.flat) h1 {
 }
 .tall nav a {
   justify-items: start;
-  font-size: 11.6vw;
-  font-weight: 800;
-  letter-spacing: -0.045em;
+  font-size: 14vw;
+  font-weight: 900;
+  letter-spacing: 0;
+  font-family: var(--display);
   line-height: 1;
   padding: 1.7vh 0;
 }
 .tall nav a[aria-current] {
-  font-weight: 250;
+  font-weight: 300;
 }
 .tall nav i {
   display: none;
@@ -818,7 +842,7 @@ html:not(.flat) h1 {
   left: var(--pad);
   right: var(--pad);
   width: auto;
-  top: calc(var(--h) * 0.088 + min(12.6vw, var(--h) * 0.068) * 2.05);
+  top: calc(var(--h) * 0.088 + min(12.6vw, var(--h) * 0.068) * 2.18);
   font-size: min(4.1vw, var(--h) * 0.0205);
   line-height: 1.48;
 }
@@ -884,8 +908,14 @@ html:not(.flat) h1 {
   font-size: 15px;
 }
 .tall .mail {
-  top: calc(var(--h) * 0.34);
+  font-size: min(15vw, var(--h) * 0.1);
+  top: calc(var(--h) * 0.29);
   transform: none;
+}
+@media (max-height: 620px) {
+  .tall .mail {
+    top: calc(var(--h) * 0.15);
+  }
 }
 .tall .row {
   flex-direction: column;
@@ -945,9 +975,9 @@ html:not(.flat) h1 {
   padding: 96px var(--pad) 0;
 }
 .flat h1 {
-  font-size: min(13.5vw, 21vh);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
+  font-size: min(19vw, 21vh);
+  line-height: 1;
+  letter-spacing: -0.005em;
   color: var(--g);
   font-weight: 900;
 }

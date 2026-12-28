@@ -1,4 +1,4 @@
-// The name as points: inside, along the edge, and a few pulled back into the depth. The outlines in letters/ come from the font Unbounded.
+// The name as points: inside, along the edge, and a few pulled back into the depth. The outlines in letters/ come from the font Grenze Gotisch, with capitals 750 high.
 import M from './letters/mohsin.json';
 import A from './letters/ali.json';
 import B from './letters/balsania.json';
@@ -11,24 +11,23 @@ const ink = w => {
     z = g.at(-1);
   return [a.x + a.box[0], z.x + z.box[2]].map(v => v / 1000);
 };
+const width = w => ink(w)[1] - ink(w)[0];
+export const ALI = width(A);
 export function layout(asp) {
   const vw = VIEW * asp,
     words = [M, A, B];
   let rows, door;
   if (asp >= 1.15) {
-    const W = Math.min(15.4, vw * 0.955),
-      em = W / (ink(B)[1] - ink(B)[0]),
-      lead = em * 0.925,
-      top = lead + 0.375 * em - 0.02;
+    const em = Math.min(3.22, Math.min(15.4, vw * 0.955) / width(B)),
+      W = em * width(B),
+      lead = em * 0.985,
+      top = lead + 0.33 * em;
     rows = words.map((w, i) => ({ w, em, x: -W / 2, y: top - 0.75 * em - i * lead }));
     door = { em, x: W / 2 - 0.45 * em, y: rows[1].y + 0.375 * em };
     return { rows, door, W };
   }
   const W = Math.min(vw * 0.915, 7.6),
-    fit = [1, 1, 1].map((_, i) => {
-      const k = ink(words[i]);
-      return i === 1 ? W / (k[1] - k[0] + 1.0) : W / (k[1] - k[0]);
-    }),
+    fit = words.map((w, i) => W / (width(w) + (i === 1 ? 1 : 0))),
     gap = (0.3 * W) / 4.23;
   const h = fit.reduce((s, e) => s + e * 0.75, 0) + gap * 2.5;
   let y = h / 2 + (asp < 0.7 ? 1.05 : 0.9);
@@ -53,13 +52,13 @@ export function sampleName(L, side, form) {
     maps = L.rows.map(({ w, em, x, y }) => {
       const [a, b] = ink(w),
         cw = Math.ceil((b - a) * px) + 8,
-        ch = Math.ceil(px * 0.9),
+        ch = Math.ceil(px * 1.15),
         c = document.createElement('canvas');
       c.width = cw;
       c.height = ch;
       const g = c.getContext('2d', { willReadFrequently: true });
       for (const q of w.glyphs) {
-        g.setTransform(px / 1000, 0, 0, px / 1000, 4 + (q.x / 1000 - a) * px, px * 0.86);
+        g.setTransform(px / 1000, 0, 0, px / 1000, 4 + (q.x / 1000 - a) * px, px * 0.93);
         g.fill(new Path2D(q.d));
       }
       const d = g.getImageData(0, 0, cw, ch).data,
@@ -81,7 +80,7 @@ export function sampleName(L, side, form) {
         edge,
         area: area * k * k,
         len: edge.length * k,
-        pos: (i, j) => [x + (i - 4) * k, y + (px * 0.86 - j) * k],
+        pos: (i, j) => [x + (i - 4) * k, y + (px * 0.93 - j) * k],
       };
     });
   const area = maps.reduce((s, m) => s + m.area, 0),
