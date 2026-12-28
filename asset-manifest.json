@@ -1,17 +1,18 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.32d624d6.css",
-    "main.js": "/portfolio/static/js/main.87c75d60.js",
-    "static/media/film.mp4": "/portfolio/static/media/film.babaa8abcb528d56b38a.mp4",
-    "static/media/film.jpg": "/portfolio/static/media/film.bad8a31636a0f830291a.jpg",
+    "main.css": "/portfolio/static/css/main.736cacdf.css",
+    "main.js": "/portfolio/static/js/main.8de816a4.js",
+    "static/media/film.mp4": "/portfolio/static/media/film.38edd63f55f33933a119.mp4",
+    "static/media/film.jpg": "/portfolio/static/media/film.2dcd39a3e9d15bfe1ac7.jpg",
     "static/media/unbounded-latin-wght-normal.woff2": "/portfolio/static/media/unbounded-latin-wght-normal.bb1416a832a39cfce947.woff2",
+    "static/media/grenze-gotisch-latin-wght-normal.woff2": "/portfolio/static/media/grenze-gotisch-latin-wght-normal.fe623680a75c46d51345.woff2",
     "static/media/red-hat-mono-latin-wght-normal.woff2": "/portfolio/static/media/red-hat-mono-latin-wght-normal.c9ddd0289ed75c821ec7.woff2",
     "index.html": "/portfolio/index.html",
-    "main.32d624d6.css.map": "/portfolio/static/css/main.32d624d6.css.map",
-    "main.87c75d60.js.map": "/portfolio/static/js/main.87c75d60.js.map"
+    "main.736cacdf.css.map": "/portfolio/static/css/main.736cacdf.css.map",
+    "main.8de816a4.js.map": "/portfolio/static/js/main.8de816a4.js.map"
   },
   "entrypoints": [
-    "static/css/main.32d624d6.css",
-    "static/js/main.87c75d60.js"
+    "static/css/main.736cacdf.css",
+    "static/js/main.8de816a4.js"
   ]
 }
